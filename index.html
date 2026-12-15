@@ -239,12 +239,12 @@ td.num{text-align:right}
 <script>
 /* ===== PRÊMIOS (aprovados em 2026-12-14) ===== */
 const PREMIOS = [
-  {id:"nada",   nome:"Tente de novo",                 curto:"Tente de|novo",  chance:20, cor:"#E9D7B9", txt:"#2B1A12"},
+  {id:"nada",   nome:"Não foi dessa vez",             curto:"Não foi|dessa vez", chance:45, cor:"#E9D7B9", txt:"#2B1A12"},
   {id:"refri",  nome:"Refrigerante lata",             curto:"Refri|lata",     chance:25, cor:"#B4761F", txt:"#FFFFFF"},
-  {id:"r5",     nome:"R$ 5 de desconto",              curto:"R$ 5 de|desconto",       chance:20, cor:"#2B1A12", txt:"#F6EBDA"},
-  {id:"doce",   nome:"Pastel doce de 2 sabores",      curto:"Pastel|doce",    chance:18, cor:"#9A3A1E", txt:"#FFFFFF"},
-  {id:"salg",   nome:"Pastel salgado de 2 sabores",   curto:"Pastel|salgado", chance:12, cor:"#6F7B45", txt:"#FFFFFF"},
-  {id:"vale",   nome:"Vale jantinha + espeto",        curto:"Vale|jantinha",  chance:5,  cor:"#E0A845", txt:"#2B1A12"},
+  {id:"r5",     nome:"R$ 5 de desconto",              curto:"R$ 5 de|desconto",       chance:15, cor:"#2B1A12", txt:"#F6EBDA"},
+  {id:"doce",   nome:"Pastel doce de 2 sabores",      curto:"Pastel|doce",    chance:8, cor:"#9A3A1E", txt:"#FFFFFF"},
+  {id:"salg",   nome:"Pastel salgado de 2 sabores",   curto:"Pastel|salgado", chance:5, cor:"#6F7B45", txt:"#FFFFFF"},
+  {id:"vale",   nome:"Vale jantinha + espeto",        curto:"Vale|jantinha",  chance:2,  cor:"#E0A845", txt:"#2B1A12"},
 ];
 const CHAVE = "roleta-cozinha-da-flavia-v1";
 const PADRAO = {config:{valorGiro:50, pin:"1234", validade:"Vale de segunda a quinta, até 23/12, para 1 pessoa"}, giros:[], vales:[]};
@@ -273,8 +273,9 @@ function rodaSVG(){
     const x1 = C+R*Math.cos(r1), y1 = C+R*Math.sin(r1), x2 = C+R*Math.cos(r2), y2 = C+R*Math.sin(r2);
     partes += `<path d="M${C},${C} L${x1},${y1} A${R},${R} 0 ${ang>180?1:0} 1 ${x2},${y2} Z" fill="${p.cor}" stroke="#2B1A12" stroke-width="4"/>`;
     const meio = a + ang/2;
-    const fs = ang < 25 ? 40 : 52;
-    const linhas = p.curto.split("|");
+    const fina = ang < 12; // fatia estreita: uma linha só, letra menor
+    const fs = fina ? 29 : ang < 25 ? 36 : 52;
+    const linhas = fina ? [p.curto.replace("|"," ")] : p.curto.split("|");
     const escuro = p.txt === "#2B1A12";
     const contorno = escuro ? "#FCF5EA" : "#2B1A12";
     const y0 = C-R+70;
@@ -432,8 +433,8 @@ function mostrarResultado(p){
   } else codBox.style.display="none";
   D.giros.push(reg); salvar();
   const nada = p.id==="nada";
-  document.getElementById("resTopo").textContent = nada ? "Ah, não foi dessa vez…" : "Você ganhou";
-  document.getElementById("resNome").innerHTML = "<span>" + (nada ? "Tente de novo!" : p.nome + "!") + "</span>";
+  document.getElementById("resTopo").textContent = nada ? "Ah, que pena…" : "Você ganhou";
+  document.getElementById("resNome").innerHTML = "<span>" + (nada ? "Não foi dessa vez!" : p.nome + "!") + "</span>";
   document.getElementById("resAviso").textContent = nada ? "" : (p.id==="vale" ? "Mostre o código quando voltar" : "Mostre esta tela no caixa");
   document.getElementById("btnProximo").textContent = sessao.usados < sessao.giros ? "Próximo giro" : "Terminar";
   const fla = document.getElementById("flavinha");
